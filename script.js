@@ -1,16 +1,18 @@
  
-
 // Automatically display the current year
-document.getElementById("year").textContent =
-    new Date().getFullYear();
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
 
 // Display a welcome message in the console
-console.log("Welcome to Goodluck's Portfolio!"); 
+console.log("Welcome to Goodluck's Portfolio!");
 
 
 
  
-
+ 
 
 
 
