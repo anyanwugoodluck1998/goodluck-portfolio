@@ -18,6 +18,7 @@ console.log("Welcome to Goodluck's Portfolio!");
 
 
 const words = [
+    "Anyanwu Goodluck",
     "A Web Developer",
     "A Computer Science Graduate",
     "A Technology Enthusiast"
