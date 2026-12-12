@@ -9,15 +9,16 @@ console.log("Welcome to Goodluck's Portfolio!");
 
 
 
+ 
 
 
 
 
 
-// Typing animation
 const words = [
-    "Anyanwu Goodluck",
-    "a Web Developer"
+    "A Web Developer",
+    "A Computer Science Graduate",
+    "A Technology Enthusiast"
 ];
 
 const typingText = document.getElementById("typing-text");
@@ -27,33 +28,38 @@ let charIndex = 0;
 let deleting = false;
 
 function typeEffect() {
+    if (!typingText) return;
 
     const currentWord = words[wordIndex];
 
-    typingText.textContent = currentWord.substring(0, charIndex);
-
     if (!deleting) {
+        typingText.textContent = currentWord.substring(0, charIndex + 1);
         charIndex++;
 
-        if (charIndex > currentWord.length) {
+        if (charIndex === currentWord.length) {
             deleting = true;
             setTimeout(typeEffect, 1500);
             return;
         }
 
+        setTimeout(typeEffect, 100);
     } else {
+        typingText.textContent = currentWord.substring(0, charIndex - 1);
         charIndex--;
 
-        if (charIndex < 0) {
+        if (charIndex === 0) {
             deleting = false;
-            charIndex = 0;
             wordIndex = (wordIndex + 1) % words.length;
+            setTimeout(typeEffect, 500);
+            return;
         }
-    }
 
-    setTimeout(typeEffect, deleting ? 70 : 120);
+        setTimeout(typeEffect, 50);
+    }
 }
 
 typeEffect();
 
 
+
+ 
